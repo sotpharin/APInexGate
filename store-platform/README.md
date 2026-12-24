@@ -34,8 +34,13 @@ Set Telegram `secret_token` to the exact `TELEGRAM_WEBHOOK_SECRET`.
 ## Model catalog
 The model sync route calls `GET {APINEX_BASE_URL}/models` with bearer auth. To use the existing Cloudflare APInex gateway, set `APINEX_BASE_URL=https://apinex-gateway.repsurvey.workers.dev/v1` and set `APINEX_API_KEY` to the same gateway token currently configured as the `op` secret on that gateway. The Store sends the token as a Bearer credential; the existing gateway then forwards to APInex. Do not change the existing gateway secret or production worker as part of staging setup. Model import, per-model retail price fields, customer key issuance, non-streaming proxy, and basic token usage/quota accounting are present in this staging build.
 
-## Payments
-Current flow is manual receipt proof + administrator approval. KHQR/Bakong and ABA PayWay are not integrated. Never auto-activate from an unverified screenshot. Automated provider callbacks must have signature verification and idempotency.
+## Payments — manual verification only
+- Orders are created with `payment_method='manual'` and remain `pending_payment` until an administrator approves or rejects them.
+- Admin dashboard → **Manual payment instructions**: save bank/account details and transfer instructions. The Telegram bot includes these instructions in the order confirmation.
+- Customer sends `/reference TRANSFER_REFERENCE` and uploads a receipt photo to the bot. The reference and Telegram receipt file ID are attached to the latest pending order.
+- Admin checks the bank transaction and receipt independently, then uses **Approve** or **Reject** in the dashboard. Approval activates the subscription and issues a customer API key; rejection records an admin note.
+- A receipt image alone is not proof of settled funds. Never auto-activate based on a screenshot or customer-supplied reference.
+- No KHQR/Bakong, ABA PayWay, card processor, or automatic payment callback is enabled or integrated. Do not enable an automated provider without signature verification, idempotency, and reconciliation.
 
 ## Development
 - `src/worker.js`: deployed Worker source
