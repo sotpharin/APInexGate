@@ -11,3 +11,7 @@ CREATE TABLE IF NOT EXISTS api_keys (id TEXT PRIMARY KEY, customer_id TEXT NOT N
 CREATE TABLE IF NOT EXISTS usage_logs (id TEXT PRIMARY KEY, customer_id TEXT NOT NULL, subscription_id TEXT NOT NULL, api_key_id TEXT NOT NULL, model TEXT NOT NULL, endpoint TEXT NOT NULL, input_tokens INTEGER NOT NULL DEFAULT 0, output_tokens INTEGER NOT NULL DEFAULT 0, total_tokens INTEGER NOT NULL DEFAULT 0, status_code INTEGER NOT NULL, created_at TEXT NOT NULL);
 CREATE INDEX IF NOT EXISTS idx_api_keys_customer ON api_keys(customer_id, active);
 CREATE INDEX IF NOT EXISTS idx_usage_subscription ON usage_logs(subscription_id, created_at);
+CREATE TABLE IF NOT EXISTS api_keys (id TEXT PRIMARY KEY, customer_id TEXT NOT NULL, subscription_id TEXT NOT NULL, key_hash TEXT UNIQUE NOT NULL, key_prefix TEXT NOT NULL, active INTEGER NOT NULL DEFAULT 1, created_at TEXT NOT NULL, last_used_at TEXT);
+CREATE TABLE IF NOT EXISTS usage_logs (id TEXT PRIMARY KEY, customer_id TEXT NOT NULL, subscription_id TEXT NOT NULL, api_key_id TEXT NOT NULL, model TEXT NOT NULL, endpoint TEXT NOT NULL, input_tokens INTEGER NOT NULL DEFAULT 0, output_tokens INTEGER NOT NULL DEFAULT 0, total_tokens INTEGER NOT NULL DEFAULT 0, status_code INTEGER NOT NULL, created_at TEXT NOT NULL);
+CREATE INDEX IF NOT EXISTS idx_api_keys_customer ON api_keys(customer_id, active);
+CREATE INDEX IF NOT EXISTS idx_usage_subscription ON usage_logs(subscription_id, created_at);
