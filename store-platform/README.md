@@ -32,7 +32,7 @@ Configure Telegram webhook URL:
 Set Telegram `secret_token` to the exact `TELEGRAM_WEBHOOK_SECRET`.
 
 ## Model catalog
-The current sync route calls `GET {APINEX_BASE_URL}/models` with bearer auth. Confirm the real APInex endpoint/auth scheme before connecting a paid upstream account. Model catalog import is metadata only; pricing, quota accounting, API-key issuance, and usage enforcement still require completion.
+The model sync route calls `GET {APINEX_BASE_URL}/models` with bearer auth. To use the existing Cloudflare APInex gateway, set `APINEX_BASE_URL=https://apinex-gateway.repsurvey.workers.dev/v1` and set `APINEX_API_KEY` to the same gateway token currently configured as the `op` secret on that gateway. The Store sends the token as a Bearer credential; the existing gateway then forwards to APInex. Do not change the existing gateway secret or production worker as part of staging setup. Model import, per-model retail price fields, customer key issuance, non-streaming proxy, and basic token usage/quota accounting are present in this staging build.
 
 ## Payments
 Current flow is manual receipt proof + administrator approval. KHQR/Bakong and ABA PayWay are not integrated. Never auto-activate from an unverified screenshot. Automated provider callbacks must have signature verification and idempotency.
