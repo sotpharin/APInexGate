@@ -1,0 +1,11 @@
+name = "apinex-store-staging"
+main = "src/worker.js"
+compatibility_date = "2026-12-24"
+
+[[d1_databases]]
+binding = "DB"
+database_name = "apinex-store-staging-db"
+database_id = "77f66109-99ec-4731-807e-3d7d1101c205"
+
+[observability]
+enabled = true
