@@ -1,5 +1,11 @@
 # Changelog
 
+## Unreleased
+
+### Added
+
+- Cloudflare Containers deployment: Dockerfile, Worker/Durable Object front door, static frontend serving from the Node process, and SQLite restore after container sleep.
+
 ## 1.0.1 — 2026-11-29
 
 ### Changed

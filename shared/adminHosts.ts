@@ -77,14 +77,20 @@ export function isAdminConsoleHost(hostname: string | null | undefined) {
 export function requestHostname(headers: {
   host?: string | string[]
   'x-forwarded-host'?: string | string[]
+  'x-apinex-public-host'?: string | string[]
 }) {
   const hostHeader = headers.host
   const rawHost = Array.isArray(hostHeader) ? hostHeader[0] : hostHeader
   const forwarded = headers['x-forwarded-host']
   const rawForwarded = Array.isArray(forwarded) ? forwarded[0] : forwarded
+  const publicHostHeader = headers['x-apinex-public-host']
+  const rawPublicHost = Array.isArray(publicHostHeader) ? publicHostHeader[0] : publicHostHeader
+  const host = normalizeHost(String(rawHost || '').split(',')[0]?.trim())
+  const forwardedHost = normalizeHost(String(rawForwarded || '').split(',')[0]?.trim())
+  const publicHost = normalizeHost(String(rawPublicHost || '').split(',')[0]?.trim())
+  // Cloudflare Containers rewrite Host to the internal name `container`.
+  // The Worker overwrites these forwarded headers with the public hostname.
+  if (host === 'container' && (publicHost || forwardedHost)) return publicHost || forwardedHost
   // Prefer host header (authoritative from ingress / reverse proxy) over untrusted client forwarded headers
-  const raw = String(rawHost || rawForwarded || '')
-    .split(',')[0]
-    ?.trim()
-  return normalizeHost(raw)
+  return host || forwardedHost
 }
