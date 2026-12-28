@@ -127,6 +127,8 @@ Defaults below are application fallbacks or local examples; set explicit values 
 
 Follow the [Linux VPS + Caddy + systemd guide](./docs/DEPLOYMENT.md) for HTTPS, frontend serving, isolated admin hostname, trusted ingress, persistent storage, online backups, and stopped-service restore. The guide is source-reviewed, not a claim of a tested production deployment.
 
+To run the same Node.js + SQLite app on Cloudflare, use the [Containers guide](./docs/CLOUDFLARE.md). That path builds the Dockerfile, serves the frontend from the Node process, and publishes a Worker on `workers.dev`.
+
 ```bash
 npm run lint
 npm run build   # Type-check and build dist/ + dist-server/

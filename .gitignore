@@ -16,6 +16,9 @@ dist-server
 .env
 .env.*
 !.env.example
+.wrangler
+.dev.vars
+.mf
 
 # Private outbound proxy credentials — never commit.
 proxy.txt

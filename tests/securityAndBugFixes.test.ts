@@ -64,6 +64,22 @@ test('requestHostname prioritizes authoritative Host over spoofed X-Forwarded-Ho
   // When Host is absent, fall back to forwarded host
   const fallback = requestHostname({ 'x-forwarded-host': 'internal.local' })
   assert.equal(fallback, 'internal.local')
+
+  // Cloudflare Containers present Host: container; trust the Worker-set forwarded host.
+  assert.equal(
+    requestHostname({
+      host: 'container',
+      'x-forwarded-host': 'apinex-gate.repsurvey.workers.dev',
+    }),
+    'apinex-gate.repsurvey.workers.dev',
+  )
+  assert.equal(
+    requestHostname({
+      host: 'container',
+      'x-apinex-public-host': 'apinex-gate.repsurvey.workers.dev',
+    }),
+    'apinex-gate.repsurvey.workers.dev',
+  )
 })
 
 test('isAdminConsoleHost prevents host header bypass and validates allowed hosts strictly', () => {

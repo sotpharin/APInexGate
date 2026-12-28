@@ -1,0 +1,63 @@
+{
+  "$schema": "./node_modules/wrangler/config-schema.json",
+  "name": "apinex-gate",
+  "main": "./cloudflare/worker.ts",
+  "account_id": "63c5a384a7f8f09b3e9adb910859b660",
+  "compatibility_date": "2026-12-28",
+  "compatibility_flags": ["nodejs_compat"],
+  "workers_dev": true,
+  "observability": {
+    "enabled": true,
+    "traces": {
+      "enabled": true
+    }
+  },
+  "vars": {
+    "SITE_NAME": "APInexGate",
+    "SITE_URL": "https://apinex-gate.repsurvey.workers.dev",
+    "API_BASE_URL": "https://apinex-gate.repsurvey.workers.dev/v1",
+    "API_ORIGIN": "https://apinex-gate.repsurvey.workers.dev",
+    "CORS_ORIGINS": "https://apinex-gate.repsurvey.workers.dev",
+    "ADMIN_ALLOWED_HOSTS": "apinex-gate.repsurvey.workers.dev",
+    "CONTACT_EMAIL": "support@repsurvey.workers.dev"
+  },
+  "secrets": {
+    "required": ["ADMIN_PASSWORD"]
+  },
+  "containers": [
+    {
+      "class_name": "GatewayContainer",
+      "scheduling_policy": "durable_object",
+      "images": {
+        "base": {
+          "dockerfile": "./Dockerfile",
+          "build_context": ".",
+          "build_vars": {
+            "SITE_NAME": "APInexGate",
+            "SITE_URL": "https://apinex-gate.repsurvey.workers.dev"
+          }
+        }
+      },
+      "observability": {
+        "enabled": true
+      }
+    }
+  ],
+  "durable_objects": {
+    "bindings": [
+      {
+        "name": "GATEWAY",
+        "class_name": "GatewayContainer"
+      }
+    ],
+    "code_update_strategy": {
+      "mode": "immediate"
+    }
+  },
+  "exports": {
+    "GatewayContainer": {
+      "type": "durable-object",
+      "storage": "sqlite"
+    }
+  }
+}

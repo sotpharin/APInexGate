@@ -4,6 +4,7 @@ import cookie from '@fastify/cookie'
 import cors from '@fastify/cors'
 import { registerRoutes } from './routes.js'
 import { registerSecurityHeaders } from './securityHeaders.js'
+import { registerStaticSite } from './staticSite.js'
 import { startReservationExpiryJob } from './tokenReservations.js'
 import { startOpsMonitor } from './opsMonitor.js'
 import { startModelStatusPoller } from './modelStatusPoller.js'
@@ -262,6 +263,7 @@ await app.register(cors, {
 await app.register(cookie)
 registerSecurityHeaders(app)
 await registerRoutes(app)
+registerStaticSite(app)
 
 const port = Number(process.env.PORT ?? 8787)
 const host = process.env.HOST ?? '0.0.0.0'
